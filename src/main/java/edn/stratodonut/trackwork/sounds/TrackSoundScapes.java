@@ -2,8 +2,8 @@ package edn.stratodonut.trackwork.sounds;
 
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import edn.stratodonut.trackwork.TrackworkConfigs;
-import net.createmod.catnip.animation.AnimationTickHolder;
-import net.createmod.catnip.data.Pair;
+import com.simibubi.create.foundation.utility.AnimationTickHolder;
+import com.simibubi.create.foundation.utility.Pair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -73,7 +73,7 @@ public class TrackSoundScapes {
     protected static boolean outOfRange(BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null) {
-            pos = BlockPos.containing(VSGameUtilsKt.toWorldCoordinates(mc.level, Vec3.atCenterOf(pos)));
+            pos = new BlockPos(VSGameUtilsKt.toWorldCoordinates(mc.level, Vec3.atCenterOf(pos)));
         }
         return !getCameraPos().closerThan(pos, getMaxAmbientSourceDistance());
     }

@@ -44,6 +44,6 @@ description='''${mod_authors}'''
 [[dependencies."${mod_id}"]]
     modId="create"
     mandatory=true
-    versionRange="[6.0.0,6.1.0)"
+    versionRange="[0.5.1.i,0.6)"
     ordering="NONE"
     side="BOTH"

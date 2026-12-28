@@ -1,6 +1,6 @@
 package edn.stratodonut.trackwork.client;
 
-import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.jozufozu.flywheel.core.PartialModel;
 import edn.stratodonut.trackwork.TrackworkMod;
 
 public class TrackworkPartialModels {
@@ -28,7 +28,7 @@ public class TrackworkPartialModels {
             HORN_PIPE = block("partial/horn_pipe");
 
     private static PartialModel block(String path) {
-        return PartialModel.of(TrackworkMod.getResource("block/" + path));
+        return new PartialModel(TrackworkMod.getResource("block/" + path));
     }
 
     public static void init() {}

@@ -1,5 +1,6 @@
 package edn.stratodonut.trackwork.tracks.render;
 
+import com.jozufozu.flywheel.backend.Backend;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
@@ -7,9 +8,9 @@ import edn.stratodonut.trackwork.TrackworkConfigs;
 import edn.stratodonut.trackwork.client.TrackworkPartialModels;
 import edn.stratodonut.trackwork.tracks.blocks.PhysEntityTrackBlockEntity;
 import edn.stratodonut.trackwork.tracks.blocks.TrackBaseBlock;
-import net.createmod.catnip.animation.AnimationTickHolder;
-import net.createmod.catnip.render.CachedBuffers;
-import net.createmod.catnip.render.SuperByteBuffer;
+import com.simibubi.create.foundation.utility.AnimationTickHolder;
+import com.simibubi.create.foundation.render.CachedBufferer;
+import com.simibubi.create.foundation.render.SuperByteBuffer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -27,12 +28,13 @@ public class PhysEntityTrackRenderer extends KineticBlockEntityRenderer<PhysEnti
                               int light, int overlay) {
         super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
 
-        //if (BackendManager.canUseInstancing(be.getLevel())) {
-        //    BlockState state = getRenderedBlockState(be);
-        //    RenderType type = getRenderType(be, state);
-        //    if (type != null)
-        //        renderRotatingBuffer(be, getRotatedModel(be, state), ms, buffer.getBuffer(type), light);
-        //}
+        // The super method leaves the shaft to an instance when instancing is on, but there is none for this block
+        if (Backend.canUseInstancing(be.getLevel())) {
+            BlockState shaftState = getRenderedBlockState(be);
+            RenderType type = getRenderType(be, shaftState);
+            if (type != null)
+                renderRotatingBuffer(be, getRotatedModel(be, shaftState), ms, buffer.getBuffer(type), light);
+        }
 
         BlockState state = be.getBlockState();
         Direction.Axis rotationAxis = getRotationAxisOf(be);
@@ -44,14 +46,14 @@ public class PhysEntityTrackRenderer extends KineticBlockEntityRenderer<PhysEnti
             angleForBE *= -1;
 
         SuperByteBuffer cogs = be.getWheelRadius() < 0.6f ?
-                CachedBuffers.partial(TrackworkPartialModels.COGS, state) :
-                be.getWheelRadius() > 0.8f ? CachedBuffers.partial(TrackworkPartialModels.LARGE_COGS, state) :
-                    CachedBuffers.partial(TrackworkPartialModels.MED_COGS, state);
-        cogs.center()
-                .rotateYDegrees(trackAxis == Direction.Axis.X ? 0 : 90)
-                .rotateXDegrees(-angleForBE)
+                CachedBufferer.partial(TrackworkPartialModels.COGS, state) :
+                be.getWheelRadius() > 0.8f ? CachedBufferer.partial(TrackworkPartialModels.LARGE_COGS, state) :
+                    CachedBufferer.partial(TrackworkPartialModels.MED_COGS, state);
+        cogs.centre()
+                .rotateY(trackAxis == Direction.Axis.X ? 0 : 90)
+                .rotateX(-angleForBE)
                 .translate(0, 9 / 16f, 0)
-                .uncenter();
+                .unCentre();
 
         cogs.light(light)
                 .renderInto(ms, buffer.getBuffer(RenderType.solid()));

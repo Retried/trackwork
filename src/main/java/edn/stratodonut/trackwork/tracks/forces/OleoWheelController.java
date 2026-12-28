@@ -106,7 +106,7 @@ public final class OleoWheelController implements ShipPhysicsListener {
         double m =  ship.getMass();
         Vector3dc localUp = shipTransform.getShipToWorldRotation().transform(UP, new Vector3d());
         double gravity_factor = org.joml.Math.max(0.3, localUp.dot(UP));
-        Vec3 start = BlockPos.of(data.blockPos).getCenter();
+        Vec3 start = Vec3.atCenterOf(BlockPos.of(data.blockPos));
 
         Vec3 worldSpaceNormal = toMinecraft(ship.getTransform().getShipToWorldRotation().transform(toJOML(TrackworkUtil.getActionNormal(axis)), new Vector3d()).mul(susScaled + 0.5));
         Vec3 worldSpaceStart = toMinecraft(ship.getShipToWorld().transformPosition(toJOML(start.add(0, -restOffset, 0))));

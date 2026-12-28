@@ -1,6 +1,5 @@
 package edn.stratodonut.trackwork;
 
-import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveGenerator;
 import com.simibubi.create.content.kinetics.simpleRelays.BracketedKineticBlockModel;
@@ -24,8 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.material.MaterialColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +35,7 @@ import static edn.stratodonut.trackwork.TrackworkMod.REGISTRATE;
 
 public class TrackBlocks {
     static {
-        REGISTRATE.setCreativeTab(AllCreativeModeTabs.BASE_CREATIVE_TAB);
+        REGISTRATE.creativeModeTab(() -> TrackCreativeTabs.BASE_CREATIVE_TAB);
     }
 
     // TODO: More Freeform Rigid tracks (like a massive wall of blocks)
@@ -46,7 +44,7 @@ public class TrackBlocks {
     public static final BlockEntry<LargeSuspensionTrackBlock> LARGE_SUSPENSION_TRACK =
             REGISTRATE.block("large_suspension_track", LargeSuspensionTrackBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(12.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(12.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> new ChainDriveGenerator((state, suffix) -> p.models()
                             .getExistingFile(p.modLoc("block/" + c.getName() + "/" + suffix))).generate(c, p))
@@ -56,7 +54,7 @@ public class TrackBlocks {
     public static final BlockEntry<MedSuspensionTrackBlock> MED_SUSPENSION_TRACK =
             REGISTRATE.block("med_suspension_track", MedSuspensionTrackBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(12.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(12.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
 //                    .blockstate((c, p) -> new ChainDriveGenerator((state, suffix) -> p.models()
 //                            .getExistingFile(p.modLoc("block/" + c.getName() + "/" + suffix))).generate(c, p))
@@ -66,7 +64,7 @@ public class TrackBlocks {
     public static final BlockEntry<SuspensionTrackBlock> SUSPENSION_TRACK =
             REGISTRATE.block("suspension_track", SuspensionTrackBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(12.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(12.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> new ChainDriveGenerator((state, suffix) -> p.models()
                             .getExistingFile(p.modLoc("block/" + c.getName() + "/" + suffix))).generate(c, p))
@@ -77,7 +75,7 @@ public class TrackBlocks {
     public static final BlockEntry<LargePhysEntityTrackBlock> LARGE_PHYS_TRACK =
             REGISTRATE.block("large_phys_track", LargePhysEntityTrackBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(14.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(14.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> new ChainDriveGenerator((state, suffix) -> p.models()
                             .getExistingFile(p.modLoc("block/" + c.getName() + "/" + suffix))).generate(c, p))
@@ -88,7 +86,7 @@ public class TrackBlocks {
     public static final BlockEntry<MedPhysEntityTrackBlock> MED_PHYS_TRACK =
             REGISTRATE.block("med_phys_track", MedPhysEntityTrackBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(14.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(14.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
 //                    .blockstate((c, p) -> new ChainDriveGenerator((state, suffix) -> p.models()
 //                            .getExistingFile(p.modLoc("block/" + c.getName() + "/" + suffix))).generate(c, p))
@@ -99,7 +97,7 @@ public class TrackBlocks {
     public static final BlockEntry<PhysEntityTrackBlock> PHYS_TRACK =
             REGISTRATE.block("phys_track", PhysEntityTrackBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(14.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(14.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> new ChainDriveGenerator((state, suffix) -> p.models()
                             .getExistingFile(p.modLoc("block/" + c.getName() + "/" + suffix))).generate(c, p))
@@ -112,7 +110,7 @@ public class TrackBlocks {
     public static final BlockEntry<WheelBlock> LARGE_SIMPLE_WHEEL =
             REGISTRATE.block("large_simple_wheel", p -> new WheelBlock(p, TrackBlockEntityTypes.LARGE_SIMPLE_WHEEL))
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item()
@@ -122,7 +120,7 @@ public class TrackBlocks {
     public static final BlockEntry<WheelBlock> SIMPLE_WHEEL =
             REGISTRATE.block("simple_wheel", WheelBlock::new)
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item()
@@ -132,7 +130,7 @@ public class TrackBlocks {
     public static final BlockEntry<WheelBlock> MED_SIMPLE_WHEEL =
             REGISTRATE.block("med_simple_wheel", p -> new WheelBlock(p, TrackBlockEntityTypes.MED_SIMPLE_WHEEL))
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item()
@@ -142,7 +140,7 @@ public class TrackBlocks {
     public static final BlockEntry<WheelBlock> SMALL_SIMPLE_WHEEL =
             REGISTRATE.block("small_simple_wheel", p -> new WheelBlock(p, TrackBlockEntityTypes.SMALL_SIMPLE_WHEEL))
                     .initialProperties(() -> Blocks.RAIL)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().strength(7.0f).sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item()
@@ -153,10 +151,9 @@ public class TrackBlocks {
             REGISTRATE.block("oleo_wheel", p -> new OleoWheelBlock(p, TrackBlockEntityTypes.OLEO_WHEEL))
                     .properties(p -> p
                             .noOcclusion()
-                            .mapColor(MapColor.PODZOL)
+                            .color(MaterialColor.PODZOL)
                             .strength(7.0f)
-                            .sound(SoundType.METAL)
-                            .pushReaction(PushReaction.NORMAL))
+                            .sound(SoundType.METAL))
                     .transform(pickaxeOnly())
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item()
@@ -176,7 +173,7 @@ public class TrackBlocks {
                     }
                 })
                 .initialProperties(() -> Blocks.WHITE_WOOL)
-                .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).strength(2.0f, 7.0f).sound(SoundType.WOOL))
+                .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).strength(2.0f, 7.0f).sound(SoundType.WOOL))
                 .item()
                 .transform(customItemModel())
                 .register();
@@ -185,7 +182,7 @@ public class TrackBlocks {
     public static final BlockEntry<TrackAdjusterBlock> TRACK_LEVEL_CONTROLLER =
             REGISTRATE.block("track_level_controller", TrackAdjusterBlock::new)
                     .initialProperties(SharedProperties::stone)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL))
                     .transform(axeOrPickaxe())
                     .blockstate(BlockStateGen.axisBlockProvider(true))
                     .item()
@@ -195,7 +192,7 @@ public class TrackBlocks {
     public static final BlockEntry<HornBlock> HORN =
             REGISTRATE.block("horn", HornBlock::new)
                     .initialProperties(SharedProperties::copperMetal)
-                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).noCollission().sound(SoundType.METAL))
+                    .properties(p -> p.noOcclusion().color(MaterialColor.PODZOL).noCollission().sound(SoundType.METAL))
                     .transform(axeOrPickaxe())
                     .blockstate(BlockStateGen.directionalBlockProvider(true))
                     .item()

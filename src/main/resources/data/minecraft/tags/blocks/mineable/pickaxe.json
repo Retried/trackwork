@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "trackwork:horn",
+    "trackwork:large_phys_track",
+    "trackwork:large_simple_wheel",
+    "trackwork:large_simple_wheel_part",
+    "trackwork:large_suspension_track",
+    "trackwork:med_phys_track",
+    "trackwork:med_simple_wheel",
+    "trackwork:med_simple_wheel_part",
+    "trackwork:med_suspension_track",
+    "trackwork:oleo_wheel",
+    "trackwork:phys_track",
+    "trackwork:simple_wheel",
+    "trackwork:simple_wheel_part",
+    "trackwork:small_simple_wheel",
+    "trackwork:small_simple_wheel_part",
+    "trackwork:suspension_track",
+    "trackwork:track_level_controller"
+  ]
+}

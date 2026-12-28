@@ -5,8 +5,8 @@ import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRender
 import edn.stratodonut.trackwork.blocks.HornBlock;
 import edn.stratodonut.trackwork.blocks.HornBlockEntity;
 import edn.stratodonut.trackwork.client.TrackworkPartialModels;
-import net.createmod.catnip.render.CachedBuffers;
-import net.createmod.catnip.render.SuperByteBuffer;
+import com.simibubi.create.foundation.render.CachedBufferer;
+import com.simibubi.create.foundation.render.SuperByteBuffer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -29,15 +29,15 @@ public class HornBlockEntityRenderer<T extends HornBlockEntity> extends SafeBloc
 
         Vec3 shakeVector = powered ? shake() : Vec3.ZERO;
 
-        SuperByteBuffer pipe = CachedBuffers.partial(TrackworkPartialModels.HORN_PIPE, state);
-        pipe.center()
+        SuperByteBuffer pipe = CachedBufferer.partial(TrackworkPartialModels.HORN_PIPE, state);
+        pipe.centre()
                 .translate(shakeVector.x, shakeVector.y, shakeVector.z)
-                .rotateYDegrees(180 - dir.toYRot())
+                .rotateY(180 - dir.toYRot())
 
                 .translate(0, -4/16f, 4/16f)
                 .scale(powered ? 0.75f : 1, powered ? 0.75f : 1, powered ? 1.5f : 1)
                 .translate(0, 4/16f, -4/16f)
-                .uncenter();
+                .unCentre();
 
         pipe.light(light).renderInto(ms, bufferSource.getBuffer(RenderType.solid()));
     }

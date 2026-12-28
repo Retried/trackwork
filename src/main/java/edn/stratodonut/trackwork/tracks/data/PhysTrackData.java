@@ -73,7 +73,7 @@ public class PhysTrackData {
         if (!trackOriginPosition.equals(TrackworkUtil.ZERO)) {
             return new PhysTrackData(
                     this.lastSuspensionForce,
-                    BlockPos.containing(toMinecraft(trackOriginPosition)),
+                    new BlockPos(toMinecraft(trackOriginPosition)),
                     update.wheelAxis,
                     update.horizontalOffset,
                     update.effectiveSuspensionTravel,

@@ -41,8 +41,10 @@ import org.valkyrienskies.core.internal.physics.PhysicsEntityServer;
 import org.valkyrienskies.mod.api.ValkyrienSkies;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import org.valkyrienskies.mod.common.ValkyrienSkiesMod;
+import org.valkyrienskies.mod.common.util.GameToPhysicsAdapter;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Supplier;
 
 import static com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS;
@@ -52,13 +54,18 @@ import static org.valkyrienskies.mod.common.util.VectorConversionsMCKt.toJOML;
 import static org.valkyrienskies.mod.common.util.VectorConversionsMCKt.toMinecraft;
 
 public class PhysEntityTrackBlockEntity extends TrackBaseBlockEntity implements ITrackPointProvider {
+    // Physics ticks between attempts to attach the wheel, same delay as VS2's TestHingeBlock
+    private static final int AXLE_DELAY = 4;
+    private static final int AXLE_ATTEMPTS = 50;
+
     private float wheelRadius;
     protected final Supplier<Ship> ship;
     @Deprecated(forRemoval = true)
     private Integer trackID;
+    // Also read on the physics thread
     @Nullable
-    private Long wheelId;
-    private boolean assembled;
+    private volatile Long wheelId;
+    private volatile boolean assembled;
     public boolean assembleNextTick = true;
     MutableComponent chatMessage = MutableComponent.create(ComponentContents.EMPTY);
 
@@ -140,8 +147,8 @@ public class PhysEntityTrackBlockEntity extends TrackBaseBlockEntity implements 
                 WheelEntity.createInLevel(slevel, wheelData);
                 ValkyrienSkiesMod.getOrCreateGTPA(ValkyrienSkies.getDimensionId(level)).disableCollisionBetween(wheelId, ship.getId());
 
-                this.asyncConstrainWheel(ship, wheelId, trackLocalPos);
                 this.wheelId = wheelId;
+                this.asyncConstrainWheel(ship, wheelId, trackLocalPos);
                 this.sendData();
             }
         }
@@ -175,7 +182,8 @@ public class PhysEntityTrackBlockEntity extends TrackBaseBlockEntity implements 
                 new VSJointPose(trackLocalPos, hingeOrientation),
                 wheelId,
                 new VSJointPose(
-                        new Vector3d(0.5, 0.5, 0.5),
+                        // The wheel's origin is the centre of its sphere
+                        new Vector3d(),
                         new Quaterniond()),
                 new VSJointMaxForceTorque((float) attachMaxForce, (float) hingeMaxForce),
                 attachCompliance,
@@ -196,11 +204,30 @@ public class PhysEntityTrackBlockEntity extends TrackBaseBlockEntity implements 
                 this.getSpeed()
         );
 
-        ValkyrienSkiesMod.getOrCreateGTPA(ValkyrienSkies.getDimensionId(slevel)).addJoint(
-                axle,
-                0,
-                (id) -> PhysEntityTrackController.getOrCreate(ship).addTrackBlock(this.getBlockPos(), trackData, id)
-        );
+        this.addAxle(ValkyrienSkiesMod.getOrCreateGTPA(ValkyrienSkies.getDimensionId(slevel)),
+                PhysEntityTrackController.getOrCreate(ship), trackData, axle, AXLE_ATTEMPTS);
+    }
+
+    /***
+     * The ship and the wheel reach the physics thread some time after they are created. Until then the joint is
+     * rejected with a negative id and the wheel would stay loose, so keep trying while this wheel is in use.
+     * Retries run on the physics thread.
+     */
+    private void addAxle(GameToPhysicsAdapter gtpa, PhysEntityTrackController controller,
+                         PhysEntityTrackData.CreateData trackData, VSRevoluteJoint axle, int attemptsLeft) {
+        gtpa.addJoint(axle, AXLE_DELAY, (id) -> {
+            boolean wheelInUse = this.assembled && !this.isRemoved()
+                    && Objects.equals(this.wheelId, trackData.shiptraptionID());
+            if (!wheelInUse) {
+                if (id >= 0) gtpa.removeJoint(id);
+            } else if (id >= 0) {
+                controller.addTrackBlock(this.getBlockPos(), trackData, id);
+            } else if (attemptsLeft > 1) {
+                this.addAxle(gtpa, controller, trackData, axle, attemptsLeft - 1);
+            } else {
+                TrackworkMod.warn("Could not attach the wheel of the track at {}", this.getBlockPos());
+            }
+        });
     }
 
     @Override

@@ -1,19 +1,23 @@
 package edn.stratodonut.trackwork.tracks.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Quaternion;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
 import edn.stratodonut.trackwork.client.TrackworkPartialModels;
 import edn.stratodonut.trackwork.tracks.blocks.OleoWheelBlock;
 import edn.stratodonut.trackwork.tracks.blocks.OleoWheelBlock.VisualVariant;
 import edn.stratodonut.trackwork.tracks.blocks.OleoWheelBlockEntity;
-import net.createmod.catnip.render.CachedBuffers;
-import net.createmod.catnip.render.SuperByteBuffer;
+import com.simibubi.create.foundation.render.CachedBufferer;
+import com.simibubi.create.foundation.render.SuperByteBuffer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.*;
+
+import static org.valkyrienskies.mod.common.util.VectorConversionsMCKt.toJOMLF;
+import static org.valkyrienskies.mod.common.util.VectorConversionsMCKt.toMinecraft;
 
 public class OleoWheelRenderer extends SafeBlockEntityRenderer<OleoWheelBlockEntity> {
     public OleoWheelRenderer(BlockEntityRendererProvider.Context context) {
@@ -41,12 +45,14 @@ public class OleoWheelRenderer extends SafeBlockEntityRenderer<OleoWheelBlockEnt
 
         float wheelTravel = be.getWheelTravel(partialTicks) - be.getWheelRadius();
 
-        Vector3fc strutDir = state.getValue(OleoWheelBlock.STRUT_FACING).step().negate();
-        Vector3fc axleDir = state.getValue(OleoWheelBlock.AXLE_FACING).step();
+        Vector3fc strutDir = toJOMLF(state.getValue(OleoWheelBlock.STRUT_FACING).getNormal()).negate();
+        Vector3fc axleDir = toJOMLF(state.getValue(OleoWheelBlock.AXLE_FACING).getNormal());
         Vector3fc crossDir = strutDir.cross(axleDir, new Vector3f());
 
         Quaternionf quat = new Quaternionf()
                 .setFromNormalized(new Matrix3f(crossDir, strutDir, axleDir)).normalize();
+
+        Quaternion rotation = toMinecraft(quat);
 
         VisualVariant v = state.getValue(OleoWheelBlock.VISUAL_VARIANT);
 
@@ -55,32 +61,32 @@ public class OleoWheelRenderer extends SafeBlockEntityRenderer<OleoWheelBlockEnt
             strutOffset = 6/16f;
         }
 
-        SuperByteBuffer strut_upper = CachedBuffers.partial(TrackworkPartialModels.OLEO_STRUT_UPPER, state);
-        strut_upper.center()
-                .rotate(quat)
+        SuperByteBuffer strut_upper = CachedBufferer.partial(TrackworkPartialModels.OLEO_STRUT_UPPER, state);
+        strut_upper.centre()
+                .multiply(rotation)
                 .translate(horizontalOffset * -axisMult, 0, axialOffset + strutOffset)
-                .uncenter();
+                .unCentre();
         strut_upper.light(light)
                 .renderInto(ms, bufferSource.getBuffer(RenderType.cutout()));
 
-        SuperByteBuffer strut_lower = CachedBuffers.partial(TrackworkPartialModels.OLEO_STRUT_LOWER, state);
-        strut_lower.center()
-                .rotate(quat)
+        SuperByteBuffer strut_lower = CachedBufferer.partial(TrackworkPartialModels.OLEO_STRUT_LOWER, state);
+        strut_lower.centre()
+                .multiply(rotation)
                 .translate(horizontalOffset * -axisMult, -wheelTravel - 0.5 + 0.5, axialOffset + strutOffset)
-                .uncenter();
+                .unCentre();
         strut_lower.light(light)
                 .renderInto(ms, bufferSource.getBuffer(RenderType.cutout()));
 
-        SuperByteBuffer wheels = CachedBuffers.partial(
+        SuperByteBuffer wheels = CachedBufferer.partial(
                 (v == VisualVariant.single) ? TrackworkPartialModels.OLEO_WHEEL_SINGLE : TrackworkPartialModels.OLEO_WHEEL_TWIN,
                 state
         );
-        wheels.center()
-                .rotate(quat)
+        wheels.centre()
+                .multiply(rotation)
                 .translate(horizontalOffset * -axisMult, -wheelTravel - 0.5, axialOffset)
-                .rotateYDegrees(be.getSteeringValue() * 30)
-                .rotateZDegrees(-angleForBE)
-                .uncenter();
+                .rotateY(be.getSteeringValue() * 30)
+                .rotateZ(-angleForBE)
+                .unCentre();
 
         wheels.light(light)
                 .renderInto(ms, bufferSource.getBuffer(RenderType.cutout()));

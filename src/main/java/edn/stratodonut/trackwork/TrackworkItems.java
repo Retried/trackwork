@@ -1,6 +1,5 @@
 package edn.stratodonut.trackwork;
 
-import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import edn.stratodonut.trackwork.items.TrackToolkit;
@@ -9,7 +8,7 @@ import static edn.stratodonut.trackwork.TrackworkMod.REGISTRATE;
 
 public class TrackworkItems {
     static {
-        REGISTRATE.setCreativeTab(AllCreativeModeTabs.BASE_CREATIVE_TAB);
+        REGISTRATE.creativeModeTab(() -> TrackCreativeTabs.BASE_CREATIVE_TAB);
     }
 
     public static final ItemEntry<TrackToolkit> TRACK_TOOL_KIT =
