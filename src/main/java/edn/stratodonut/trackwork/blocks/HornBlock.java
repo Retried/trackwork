@@ -2,7 +2,7 @@ package edn.stratodonut.trackwork.blocks;
 
 import com.simibubi.create.foundation.block.IBE;
 import edn.stratodonut.trackwork.TrackBlockEntityTypes;
-import net.createmod.catnip.math.VoxelShaper;
+import com.simibubi.create.foundation.utility.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;

@@ -8,7 +8,7 @@ import edn.stratodonut.trackwork.tracks.ITrackPointProvider;
 import edn.stratodonut.trackwork.tracks.blocks.TrackBaseBlock.TrackPart;
 import edn.stratodonut.trackwork.tracks.network.ThrowTrackPacket;
 import edn.stratodonut.trackwork.tracks.render.TrackBeltRenderer;
-import net.createmod.catnip.data.Iterate;
+import com.simibubi.create.foundation.utility.Iterate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

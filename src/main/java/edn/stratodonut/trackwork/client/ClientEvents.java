@@ -1,9 +1,7 @@
 package edn.stratodonut.trackwork.client;
 
-import dev.engine_room.flywheel.api.backend.BackendManager;
 import edn.stratodonut.trackwork.sounds.TrackSoundScapes;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.event.TickEvent;
@@ -16,10 +14,9 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
-        if (!BackendManager.isBackendOn())
+        if (Minecraft.getInstance().level == null || Minecraft.getInstance().player == null)
             return;
 
-        Level world = Minecraft.getInstance().level;
         if (event.phase == TickEvent.Phase.START) {
             return;
         }

@@ -15,6 +15,8 @@ import org.valkyrienskies.core.api.ships.LoadedServerShip;
 import org.valkyrienskies.core.api.ships.ServerShip;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
+import static org.valkyrienskies.mod.common.util.VectorConversionsMCKt.toJOMLF;
+
 public class TrackAdjusterBlockEntity extends KineticBlockEntity {
     public TrackAdjusterBlockEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
@@ -40,7 +42,7 @@ public class TrackAdjusterBlockEntity extends KineticBlockEntity {
         LoadedServerShip ship = VSGameUtilsKt.getShipObjectManagingPos((ServerLevel)this.level, this.getBlockPos());
         if (ship != null) {
             Direction.Axis axis = this.getBlockState().getValue(RotatedPillarKineticBlock.AXIS);
-            Vector3f vec = Direction.get(Direction.AxisDirection.POSITIVE, axis).step();
+            Vector3f vec = toJOMLF(Direction.get(Direction.AxisDirection.POSITIVE, axis).getNormal());
             vec.mul(this.getSpeed() / 20000f);
 
             PhysicsTrackController controller = PhysicsTrackController.getOrCreate(ship);

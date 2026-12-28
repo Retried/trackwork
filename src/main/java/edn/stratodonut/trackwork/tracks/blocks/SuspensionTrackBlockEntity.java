@@ -156,9 +156,9 @@ public class SuspensionTrackBlockEntity extends TrackBaseBlockEntity implements 
         if (this.level.isClientSide && this.ship.get() != null) {
             Vector3d pos = toJOML(Vec3.atBottomCenterOf(this.getBlockPos()));
             Vector3dc ground = VSGameUtilsKt.getWorldCoordinates(this.level, this.getBlockPos(), pos.sub(UP.mul(this.wheelTravel * 1.2, new Vector3d())));
-            BlockPos blockpos = BlockPos.containing(toMinecraft(ground));
+            BlockPos blockpos = new BlockPos(toMinecraft(ground));
             BlockState blockstate = this.level.getBlockState(blockpos);
-            if (blockstate.isSolid()) {
+            if (blockstate.getMaterial().isSolid()) {
                 Ship s = this.ship.get();
                 Vector3dc reversedVel = s.getShipTransform().getShipToWorldRotation().transform(TrackworkUtil.getForwardVec3d(this.getBlockState().getValue(AXIS), this.getSpeed()));
                 if (Math.abs(this.getSpeed()) > 64) {
@@ -219,7 +219,7 @@ public class SuspensionTrackBlockEntity extends TrackBaseBlockEntity implements 
                 Vec3 worldSpaceStart = toMinecraft(ship.getShipToWorld().transformPosition(toJOML(start.add(0, -restOffset, 0))));
 
                 boolean inWater = false;
-                BlockState b = this.level.getBlockState(BlockPos.containing(worldSpaceStart));
+                BlockState b = this.level.getBlockState(new BlockPos(worldSpaceStart));
                 if (b.getFluidState().is(FluidTags.WATER)) {
                     inWater = true;
                 }
@@ -283,7 +283,7 @@ public class SuspensionTrackBlockEntity extends TrackBaseBlockEntity implements 
 
                     push(e, worldPos);
                     float speed = Math.abs(this.getSpeed());
-                    if (speed > 1) e.hurt(TrackDamageSources.runOver(this.level), (speed / 8f) * AllConfigs.server().kinetics.crushingDamage.get());
+                    if (speed > 1) e.hurt(TrackDamageSources.RUN_OVER, (speed / 8f) * AllConfigs.server().kinetics.crushingDamage.get());
                     if (e instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p));
                 }
 

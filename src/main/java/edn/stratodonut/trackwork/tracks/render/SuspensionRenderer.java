@@ -8,9 +8,9 @@ import edn.stratodonut.trackwork.client.TrackworkPartialModels;
 import edn.stratodonut.trackwork.tracks.blocks.SuspensionTrackBlock;
 import edn.stratodonut.trackwork.tracks.blocks.SuspensionTrackBlockEntity;
 import edn.stratodonut.trackwork.tracks.blocks.TrackBaseBlock;
-import net.createmod.catnip.animation.AnimationTickHolder;
-import net.createmod.catnip.render.CachedBuffers;
-import net.createmod.catnip.render.SuperByteBuffer;
+import com.simibubi.create.foundation.utility.AnimationTickHolder;
+import com.simibubi.create.foundation.render.CachedBufferer;
+import com.simibubi.create.foundation.render.SuperByteBuffer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -54,17 +54,17 @@ public class SuspensionRenderer extends KineticBlockEntityRenderer<SuspensionTra
                 && state.getValue(SuspensionTrackBlock.WHEEL_VARIANT) != SuspensionTrackBlock.TrackVariant.blank) {
 //            SuperByteBuffer wheels = CachedBufferer.partial(TrackworkPartialModels.SUSPENSION_WHEEL, state) ;
             SuperByteBuffer wheels = be.getWheelRadius() < 0.6f
-                    ? CachedBuffers.partial(TrackworkPartialModels.SUSPENSION_WHEEL, state) :
-                    be.getWheelRadius() > 0.8f ? CachedBuffers.partial(TrackworkPartialModels.LARGE_SUSPENSION_WHEEL, state) :
-                    CachedBuffers.partial(TrackworkPartialModels.MED_SUSPENSION_WHEEL, state);
-            wheels.center()
-                    .rotateYDegrees(yRot)
+                    ? CachedBufferer.partial(TrackworkPartialModels.SUSPENSION_WHEEL, state) :
+                    be.getWheelRadius() > 0.8f ? CachedBufferer.partial(TrackworkPartialModels.LARGE_SUSPENSION_WHEEL, state) :
+                    CachedBufferer.partial(TrackworkPartialModels.MED_SUSPENSION_WHEEL, state);
+            wheels.centre()
+                    .rotateY(yRot)
                     .translate(0, be.getWheelRadius() - 0.5, 0)
                     .translate(0, -be.getWheelTravel(partialTicks), be.getPointHorizontalOffset())
-                    .rotateXDegrees(-angleForBE)
+                    .rotateX(-angleForBE)
 //                    .scale(1, be.getWheelRadius() / 0.5f, be.getWheelRadius() / 0.5f)
                     .translate(0, 9 / 16f, 0)
-                    .uncenter();
+                    .unCentre();
 
             wheels.light(light)
                     .renderInto(ms, buffer.getBuffer(RenderType.solid()));

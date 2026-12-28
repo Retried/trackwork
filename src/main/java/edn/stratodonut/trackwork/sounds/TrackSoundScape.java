@@ -1,8 +1,8 @@
 package edn.stratodonut.trackwork.sounds;
 
 import com.simibubi.create.infrastructure.config.AllConfigs;
-import net.createmod.catnip.animation.AnimationTickHolder;
-import net.createmod.catnip.math.VecHelper;
+import com.simibubi.create.foundation.utility.AnimationTickHolder;
+import com.simibubi.create.foundation.utility.VecHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -79,7 +79,7 @@ public class TrackSoundScape {
 		Minecraft mc = Minecraft.getInstance();
 		for (BlockPos blockPos : TrackSoundScapes.getAllLocations(group, pitchGroup)) {
 			if (mc.level != null) {
-				blockPos = BlockPos.containing(VSGameUtilsKt.toWorldCoordinates(mc.level, Vec3.atCenterOf(blockPos)));
+				blockPos = new BlockPos(VSGameUtilsKt.toWorldCoordinates(mc.level, Vec3.atCenterOf(blockPos)));
 			}
 			meanPos = meanPos.add(VecHelper.getCenterOf(blockPos));
 			amount++;

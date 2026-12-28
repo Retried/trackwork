@@ -151,9 +151,9 @@ public class WheelBlockEntity extends KineticBlockEntity {
         if (this.level.isClientSide && this.ship.get() != null) {
             Vector3d pos = toJOML(Vec3.atBottomCenterOf(this.getBlockPos()));
             Vector3dc ground = VSGameUtilsKt.getWorldCoordinates(this.level, this.getBlockPos(), pos.sub(UP.mul(this.wheelTravel * 1.2, new Vector3d())));
-            BlockPos blockpos = BlockPos.containing(toMinecraft(ground));
+            BlockPos blockpos = new BlockPos(toMinecraft(ground));
             BlockState blockstate = this.level.getBlockState(blockpos);
-            if (blockstate.isSolid()) {
+            if (blockstate.getMaterial().isSolid()) {
                 Ship s = this.ship.get();
                 Vector3dc reversedWheelVel = s.getShipTransform().getShipToWorldRotation().transform(TrackworkUtil.getForwardVec3d(this.getBlockState().getValue(HORIZONTAL_FACING).getAxis(), this.getWheelSpeed()));
                 if (Math.abs(this.getWheelSpeed()) > 64) {
@@ -304,7 +304,7 @@ public class WheelBlockEntity extends KineticBlockEntity {
 
                     SuspensionTrackBlockEntity.push(e, worldPos);
                     float speed = Math.abs(trackRPM);
-                    if (speed > 1) e.hurt(TrackDamageSources.runOver(this.level), (speed / 16f) * AllConfigs.server().kinetics.crushingDamage.get());
+                    if (speed > 1) e.hurt(TrackDamageSources.RUN_OVER, (speed / 16f) * AllConfigs.server().kinetics.crushingDamage.get());
                     if (e instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p));
                 }
 

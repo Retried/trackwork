@@ -5,6 +5,7 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3dc;
 import org.valkyrienskies.core.api.ships.Ship;
 
@@ -30,9 +31,9 @@ public class HornSoundInstance extends AbstractTickableSoundInstance {
         delay = 0;
         this.keepAlive();
         this.anchorPos = pos;
-        Vector3dc worldPos = toJOML(pos.getCenter());
+        Vector3dc worldPos = toJOML(Vec3.atCenterOf(pos));
         if (ship != null) {
-            worldPos = ship.getShipToWorld().transformPosition(toJOML(anchorPos.getCenter()));
+            worldPos = ship.getShipToWorld().transformPosition(toJOML(Vec3.atCenterOf(anchorPos)));
         }
         x = worldPos.x();
         y = worldPos.y();
@@ -43,7 +44,7 @@ public class HornSoundInstance extends AbstractTickableSoundInstance {
     @Override
     public void tick() {
         if (ship != null) {
-            Vector3dc worldPos = ship.getShipToWorld().transformPosition(toJOML(anchorPos.getCenter()));
+            Vector3dc worldPos = ship.getShipToWorld().transformPosition(toJOML(Vec3.atCenterOf(anchorPos)));
             x = worldPos.x();
             y = worldPos.y();
             z = worldPos.z();

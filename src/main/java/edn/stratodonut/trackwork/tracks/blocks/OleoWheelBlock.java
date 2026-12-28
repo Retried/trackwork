@@ -1,7 +1,7 @@
 package edn.stratodonut.trackwork.tracks.blocks;
 
 import com.simibubi.create.AllItems;
-import com.simibubi.create.api.contraption.transformable.TransformableBlock;
+import com.simibubi.create.content.contraptions.ITransformableBlock;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
@@ -32,7 +32,7 @@ import javax.annotation.Nonnull;
 import java.util.function.Supplier;
 
 // TODO:
-public class OleoWheelBlock extends Block implements IBE<OleoWheelBlockEntity>, TransformableBlock, IWrenchable {
+public class OleoWheelBlock extends Block implements IBE<OleoWheelBlockEntity>, ITransformableBlock, IWrenchable {
     public static final Property<Direction> AXLE_FACING = EnumProperty.create("axle_facing", Direction.class);
     public static final Property<Direction> STRUT_FACING = EnumProperty.create("strut_facing", Direction.class);
 
