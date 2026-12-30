@@ -32,5 +32,16 @@
   "trackwork.ponder.wheels.text_3" : "Napedzaj koła poprzez wewnętrzną strone,",
   "trackwork.ponder.wheels.text_4" : "Albo ich nie podłączaj, co pozwala im samowolnie się kręcić.",
   "trackwork.ponder.wheels.text_5" : "Zasil koło używając redstone aby nim skręcać,",
-  "trackwork.ponder.wheels.text_6" : "po czym druga strona automatycznie skręci"
+  "trackwork.ponder.wheels.text_6" : "po czym druga strona automatycznie skręci",
+
+  "block.trackwork.oleo_wheel": "Koło podwozia lotniczego",
+  "block.trackwork.horn": "Klakson",
+  "block.trackwork.horn.tooltip.summary": "Trąbi, gdy dostaje sygnał _redstone_. _Kliknij prawym przyciskiem_, aby zmienić ton.",
+  "subtitle.trackwork.honk": "Klakson trąbi",
+  "trackwork.ponder.oleo.header": "Budowanie podwozia lotniczego",
+  "trackwork.ponder.oleo.text_1": "Uwaga: Koła działają tylko na obiektach zmienionych w statki VS2!",
+  "trackwork.ponder.oleo.text_2": "Podwozie ma dwa warianty, które działają tak samo.",
+  "trackwork.ponder.oleo.text_3": "Podaj sygnał redstone z boku bloku, aby skręcać",
+  "trackwork.ponder.oleo.text_4": "Podaj sygnał redstone z przodu lub z tyłu bloku, aby hamować",
+  "trackwork.ponder.oleo.text_5": "Po starcie schowaj podwozie za pomocą ruchomych konstrukcji"
 }

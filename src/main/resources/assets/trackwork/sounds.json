@@ -106,7 +106,7 @@
     "subtitle": "subtitle.trackwork.honk",
     "sounds" : [
       {
-        "name": "trackwork:honk",
+        "name": "trackwork:horn_loop",
         "type": "file",
         "attenuation_distance": 64
       }

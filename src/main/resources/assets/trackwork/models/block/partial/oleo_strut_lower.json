@@ -1,43 +1,109 @@
 {
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
-	"texture_size": [64, 64],
-	"textures": {
-		"2": "trackwork:block/spring"
-	},
-	"elements": [
-		{
-			"from": [6.5, 1, 6.5],
-			"to": [9.5, 18, 9.5],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, -3, 19]},
-			"faces": {
-				"north": {"uv": [5.25, 3, 6, 5.75], "texture": "#2"},
-				"east": {"uv": [5.25, 3, 6, 5.75], "texture": "#2"},
-				"south": {"uv": [5.25, 3, 6, 5.75], "texture": "#2"},
-				"west": {"uv": [5.25, 3, 6, 5.75], "texture": "#2"},
-				"up": {"uv": [5.25, 3, 6, 3.75], "texture": "#2"},
-				"down": {"uv": [5.25, 3.75, 6, 4.5], "texture": "#2"}
-			}
-		},
-		{
-			"from": [4, -3, 5.75],
-			"to": [12, 5, 10.75],
-			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 5.25]},
-			"faces": {
-				"north": {"uv": [5.0125, 0.5125, 6.2375, 1.7375], "texture": "#2"},
-				"east": {"uv": [9.5125, 0.0125, 11.4875, 2.94444], "rotation": 180, "texture": "#2"},
-				"south": {"uv": [5.0125, 0.5125, 6.2375, 1.7375], "texture": "#2"},
-				"west": {"uv": [9.5125, 0, 11.4875, 2.975], "rotation": 180, "texture": "#2"},
-				"up": {"uv": [11.4875, 2.975, 9.5125, 0], "rotation": 90, "texture": "#2"},
-				"down": {"uv": [9.5125, 2.975, 11.4875, 0], "rotation": 90, "texture": "#2"}
-			}
-		}
-	],
-	"display": {
-		"gui": {
-			"rotation": [30, 45, 0],
-			"scale": [0.625, 0.625, 0.625]
-		}
-	},
-	"format_version": "1.21.6"
+  "credit": "Original model for the 1.19.2 fork (MIT)",
+  "parent": "block/block",
+  "texture_size": [64, 64],
+  "textures": {
+    "t": "trackwork:block/oleo",
+    "particle": "trackwork:block/oleo"
+  },
+  "elements": [
+    {
+      "name": "Piston rod",
+      "from": [6.5, 1, 6.5],
+      "to": [9.5, 15, 9.5],
+      "faces": {
+        "north": {
+          "uv": [4.0, 2.5, 4.75, 6.0],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [4.0, 2.5, 4.75, 6.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [4.0, 2.5, 4.75, 6.0],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [4.0, 2.5, 4.75, 6.0],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [9.125, 2.5, 9.875, 3.25],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [9.125, 2.5, 9.875, 3.25],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Hub",
+      "from": [6, -2, 6],
+      "to": [10, 3, 10],
+      "faces": {
+        "north": {
+          "uv": [5.5, 2.5, 6.5, 3.75],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [5.5, 2.5, 6.5, 3.75],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [5.5, 2.5, 6.5, 3.75],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [5.5, 2.5, 6.5, 3.75],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [9.0, 2.5, 10.0, 3.5],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [9.0, 2.5, 10.0, 3.5],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Torque link",
+      "from": [4.75, 1, 7],
+      "to": [6, 7, 9],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [6, 1, 8]
+      },
+      "faces": {
+        "north": {
+          "uv": [12.5938, 2.5, 12.9062, 4.0],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [12.5, 2.5, 13.0, 4.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [12.5938, 2.5, 12.9062, 4.0],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [12.5, 2.5, 13.0, 4.0],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [12.5938, 2.5, 12.9062, 3.0],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [12.5938, 2.5, 12.9062, 3.0],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
 }

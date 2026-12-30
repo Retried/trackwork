@@ -1,41 +1,104 @@
 {
-	"credit": "Made with Blockbench",
-	"texture_size": [32, 32],
-	"textures": {
-		"0": "trackwork:block/horn",
-		"particle": "create:block/axis"
-	},
-	"elements": [
-		{
-			"from": [7.5, 0, 6],
-			"to": [8.5, 3, 10],
-			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 0, 9]},
-			"faces": {
-				"north": {"uv": [1, 8, 1.5, 9.5], "texture": "#0"},
-				"east": {"uv": [7, 4, 9, 5.5], "texture": "#0"},
-				"south": {"uv": [1.5, 8, 2, 9.5], "texture": "#0"},
-				"west": {"uv": [7, 5.5, 9, 7], "texture": "#0"},
-				"up": {"uv": [0.5, 10, 0, 8], "texture": "#0"},
-				"down": {"uv": [1, 8, 0.5, 10], "texture": "#0"}
-			}
-		}
-	],
-	"display": {
-		"thirdperson_righthand": {
-			"translation": [0, 3, 1],
-			"scale": [0.55, 0.55, 0.55]
-		},
-		"thirdperson_lefthand": {
-			"translation": [0, 3, 1],
-			"scale": [0.55, 0.55, 0.55]
-		},
-		"ground": {
-			"translation": [0, 2, 0],
-			"scale": [0.5, 0.5, 0.5]
-		},
-		"gui": {
-			"rotation": [30, 225, 0],
-			"translation": [0, 4, 0]
-		}
-	}
+  "credit": "Original model for the 1.19.2 fork (MIT)",
+  "parent": "block/block",
+  "texture_size": [32, 32],
+  "textures": {
+    "t": "trackwork:block/horn",
+    "particle": "trackwork:block/horn"
+  },
+  "elements": [
+    {
+      "name": "Foot",
+      "from": [5, 0, 9.5],
+      "to": [11, 1, 15],
+      "faces": {
+        "north": {
+          "uv": [4.0, 5.0, 7.0, 5.5],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [4.125, 5.0, 6.875, 5.5],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [4.0, 5.0, 7.0, 5.5],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [4.125, 5.0, 6.875, 5.5],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [4.0, 5.0, 7.0, 7.75],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [4.0, 5.0, 7.0, 7.75],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Compressor",
+      "from": [5, 1, 11.5],
+      "to": [11, 6.5, 14.75],
+      "faces": {
+        "north": {
+          "uv": [0.0, 5.0, 3.0, 7.75],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [0.6875, 5.0, 2.3125, 7.75],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [0.0, 5.0, 3.0, 7.75],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [0.6875, 5.0, 2.3125, 7.75],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [0.0, 5.0, 3.0, 6.625],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [0.0, 5.0, 3.0, 6.625],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Cap",
+      "from": [7, 6.5, 12.25],
+      "to": [9, 7, 13.75],
+      "faces": {
+        "north": {
+          "uv": [8.0, 5.0, 9.0, 5.25],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [8.125, 5.0, 8.875, 5.25],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.0, 5.0, 9.0, 5.25],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [8.125, 5.0, 8.875, 5.25],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [8.0, 5.0, 9.0, 5.75],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [8.0, 5.0, 9.0, 5.75],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
 }

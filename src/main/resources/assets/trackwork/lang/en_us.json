@@ -1,16 +1,11 @@
 {
-  "itemGroup.trackwork": "Trackwork",
-
   "block.trackwork.suspension_track": "Suspension Track",
   "block.trackwork.med_suspension_track": "Medium Suspension Track",
   "block.trackwork.large_suspension_track" : "Large Suspension Track",
   "block.trackwork.phys_track" : "Sprocket Track",
   "block.trackwork.med_phys_track" : "Medium  Sprocket Track",
   "block.trackwork.large_phys_track" : "Large Sprocket Track",
-
-  "block.trackwork.track_level_controller" : "Suspension Adjuster",
-  "block.trackwork.track_level_controller.tooltip.summary": "_Input rotation_ to tilt and adjust suspension across the ship. Try different orientations!",
-
+  "block.trackwork.track_level_controller" : "Suspension Controller",
   "block.trackwork.simple_wheel": "Large Wheel",
   "block.trackwork.simple_wheel_part": "Large Spare Tire",
   "block.trackwork.med_simple_wheel": "Medium Wheel",
@@ -20,13 +15,7 @@
   "block.trackwork.small_simple_wheel": "Small Wheel",
   "block.trackwork.small_simple_wheel_part":"Small Spare Tire",
 
-  "block.trackwork.med_simple_wheel.tooltip.summary" : "Proprietary Final Drive technology allows this to reach the same speeds as the larger wheel!",
-
-  "block.trackwork.oleo_wheel":"Oleo Wheel",
-
-  "block.trackwork.horn": "Car Horn",
-  "block.trackwork.horn.tooltip.summary": "Activates via redstone, _right click_ to set the pitch.",
-
+  "itemGroup.trackwork": "Trackwork",
   "item.trackwork.track_tool_kit" : "Track Toolkit",
   "item.trackwork.track_tool_kit.tooltip.behaviour1" : "Makes the suspension stiffer! _Sneak_ to make it less stiff.",
   "item.trackwork.track_tool_kit.tooltip.behaviour2" : "Makes the track suspension _less bouncy_! _Sneak_ to make it bouncier.",
@@ -36,15 +25,12 @@
   "item.trackwork.track_tool_kit.tooltip.condition3" : "When the power wrench is used,",
   "item.trackwork.track_tool_kit.tooltip.summary" : "Multiple tools for working with tracks, packed into one convenient kit!",
 
+  "death.attack.trackwork.run_over" : "%1$s became roadkill",
+  "death.attack.trackwork.run_over.player" : "%1$s was thrown under the bus by %2$s",
+
   "subtitle.trackwork.ambient.track.sprocket" : "Tracks squeak",
   "subtitle.trackwork.ambient.track.ground" : "Tracks crunch",
   "subtitle.trackwork.ambient.wheel.ground" : "Wheels roll",
-  "subtitle.trackwork.suspension_creak" : "Suspension creaks",
-  "subtitle.trackwork.spring_tool" : "Spring tool",
-  "subtitle.trackwork.honk" : "Horn sound",
-
-  "death.attack.trackwork.run_over" : "%1$s became roadkill",
-  "death.attack.trackwork.run_over.player" : "%1$s was thrown under the bus by %2$s",
 
   "trackwork.ponder.tracks.header" : "Building Tracks 101",
   "trackwork.ponder.tracks.text_1" : "Disclaimer: Tracks only work on assembled VS2 ships!",
@@ -60,10 +46,17 @@
   "trackwork.ponder.wheels.text_5" : "Power a wheel with redstone to steer it,",
   "trackwork.ponder.wheels.text_6" : "and the opposite side will automatically follow.",
 
-  "trackwork.ponder.oleo.header" : "Building Oleos 101",
-  "trackwork.ponder.oleo.text_1" : "Disclaimer: Oleo wheels only work on assembled VS2 ships!",
-  "trackwork.ponder.oleo.text_2" : "There are two variants of landing gear - Use a wrench to switch between them.",
-  "trackwork.ponder.oleo.text_3" : "Apply a Redstone signal to the sides of the block to steer,",
-  "trackwork.ponder.oleo.text_4" : "and apply to the front or back of the block to brake.",
-  "trackwork.ponder.oleo.text_5" : "Use contraption mechanisms to stow your landing gear after takeoff."
+  "block.trackwork.oleo_wheel": "Oleo Wheel",
+  "block.trackwork.horn": "Horn",
+  "block.trackwork.horn.tooltip.summary": "Sounds while powered with _redstone_. _Right-click_ to change the note.",
+  "subtitle.trackwork.honk": "Horn honks",
+  "trackwork.ponder.oleo.header": "Landing Gear Configuration",
+  "trackwork.ponder.oleo.text_1": "Disclaimer: Wheels only work on assembled VS2 ships!",
+  "trackwork.ponder.oleo.text_2": "There are two variants of landing gears, though they function the same.",
+  "trackwork.ponder.oleo.text_3": "Apply a Redstone signal to the sides of the block to steer",
+  "trackwork.ponder.oleo.text_4": "Apply a Redstone signal to the front or back of the block to brake",
+  "trackwork.ponder.oleo.text_5": "Use contraption mechanisms to stow your landing gear after takeoff",
+  "subtitle.trackwork.suspension_creak": "Suspension creaks",
+  "subtitle.trackwork.spring_tool": "Suspension adjusted",
+  "subtitle.trackwork.power_wrench": "Power wrench whirs"
 }

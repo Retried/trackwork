@@ -1,7 +1,7 @@
 {
-  "multipart": [
-    {
-      "apply": { "model": "trackwork:block/empty" }
+  "variants": {
+    "": {
+      "model": "trackwork:block/oleo_wheel_block"
     }
-  ]
+  }
 }
