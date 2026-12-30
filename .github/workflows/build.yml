@@ -1,0 +1,74 @@
+name: Build and release
+
+# Every push to 1.19.2 is built. When mod_version in gradle.properties has no
+# release yet, the jar is published as release <minecraft_version>-<mod_version>,
+# with the text of release-notes/<mod_version>.md if that file exists.
+on:
+  push:
+    branches: ['1.19.2']
+  pull_request:
+    branches: ['1.19.2']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Build
+        run: |
+          # Maven Central sometimes answers 429 while Loom downloads its libraries, so try again after a pause
+          for attempt in 1 2 3; do
+            ./gradlew build --max-workers=2 --console=plain && exit 0
+            sleep 30
+          done
+          exit 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: trackwork
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: trackwork
+          path: jar
+      - name: Publish the release if this version has none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          prop() { sed -n "s/^$1=//p" gradle.properties | tr -d '\r'; }
+          minecraft=$(prop minecraft_version)
+          version=$(prop mod_version)
+          tag="$minecraft-$version"
+          jar="jar/trackwork-$tag.jar"
+          test -f "$jar"
+          if gh api "repos/$GH_REPO/releases" --paginate --jq '.[].tag_name' > tags.txt && grep -Fxq "$tag" tags.txt; then
+            echo "Release $tag already exists, nothing to publish."
+            exit 0
+          fi
+          notes=(--generate-notes)
+          if [ -f "release-notes/$version.md" ]; then notes=(--notes-file "release-notes/$version.md"); fi
+          gh release create "$tag" "$jar" --target "$GITHUB_SHA" --title "Trackwork $version for Minecraft $minecraft" "${notes[@]}"
