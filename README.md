@@ -5,4 +5,10 @@ I'm not gonna decorate this cause its not something you should be looking at oft
 
 ## Credits
 Textures and models derived from [Create Mod](https://github.com/Creators-of-Create/Create).
-See the `src\main\resources\assets\trackwork` folder for further information.  
+See the `src\main\resources\assets\trackwork` folder for further information.
+
+Some models and textures are provided by [Kipti](https://github.com/ShitFlinger) under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+
+This branch (Minecraft 1.19.2) uses the last freely licensed assets of the original mod (commit c199e51, MIT and CC BY 4.0).
+The horn and oleo wheel assets were made for this fork and are under the MIT license.
+See [LICENSE.txt](src/main/resources/assets/trackwork/LICENSE.txt) in the assets folder for the details.

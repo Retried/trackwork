@@ -1,43 +1,197 @@
 {
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
-	"texture_size": [64, 64],
-	"textures": {
-		"2": "trackwork:block/spring"
-	},
-	"elements": [
-		{
-			"from": [5.5, 0, 5.5],
-			"to": [10.5, 17, 10.5],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, 2, 19]},
-			"faces": {
-				"north": {"uv": [6.25, 1.75, 5, 3.75], "texture": "#2"},
-				"east": {"uv": [5, 1.75, 6.25, 3.75], "texture": "#2"},
-				"south": {"uv": [5, 1.75, 6.25, 3.75], "texture": "#2"},
-				"west": {"uv": [5, 1.75, 6.25, 3.75], "texture": "#2"},
-				"up": {"uv": [5, 0.5, 6.25, 1.75], "texture": "#2"},
-				"down": {"uv": [5.25, 3.75, 6, 4.5], "texture": "#2"}
-			}
-		},
-		{
-			"from": [6, 16, 8],
-			"to": [10, 19, 8],
-			"rotation": {"angle": 0, "axis": "y", "origin": [1, 14, 19.5]},
-			"faces": {
-				"north": {"uv": [6.25, 0.5, 7.25, 1.25], "texture": "#2"},
-				"east": {"uv": [6.25, 0.5, 6.25, 1.25], "texture": "#2"},
-				"south": {"uv": [6.25, 0.5, 7.25, 1.25], "texture": "#2"},
-				"west": {"uv": [6.25, 0.5, 6.25, 1.25], "texture": "#2"},
-				"up": {"uv": [6.25, 0.5, 7.25, 0.5], "texture": "#2"},
-				"down": {"uv": [6.25, 0.5, 7.25, 0.5], "texture": "#2"}
-			}
-		}
-	],
-	"display": {
-		"gui": {
-			"rotation": [30, 45, 0],
-			"scale": [0.625, 0.625, 0.625]
-		}
-	},
-	"format_version": "1.21.6"
+  "credit": "Original model for the 1.19.2 fork (MIT)",
+  "parent": "block/block",
+  "texture_size": [64, 64],
+  "textures": {
+    "t": "trackwork:block/oleo",
+    "particle": "trackwork:block/oleo"
+  },
+  "elements": [
+    {
+      "name": "Mount",
+      "from": [4, 14, 5.5],
+      "to": [12, 16, 10.5],
+      "faces": {
+        "north": {
+          "uv": [8.5, 2.5, 10.5, 3.0],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [8.875, 2.5, 10.125, 3.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.5, 2.5, 10.5, 3.0],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [8.875, 2.5, 10.125, 3.0],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [8.5, 2.5, 10.5, 3.75],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [8.5, 2.5, 10.5, 3.75],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Cylinder",
+      "from": [5.5, 0, 5.5],
+      "to": [10.5, 14, 10.5],
+      "faces": {
+        "north": {
+          "uv": [0.0, 2.5, 1.25, 6.0],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [0.0, 2.5, 1.25, 6.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [0.0, 2.5, 1.25, 6.0],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [0.0, 2.5, 1.25, 6.0],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [8.875, 2.5, 10.125, 3.75],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [8.875, 2.5, 10.125, 3.75],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Gland",
+      "from": [5, -2, 5],
+      "to": [11, 1, 11],
+      "faces": {
+        "north": {
+          "uv": [2.0, 2.5, 3.5, 3.25],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [2.0, 2.5, 3.5, 3.25],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [2.0, 2.5, 3.5, 3.25],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [2.0, 2.5, 3.5, 3.25],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [8.75, 2.5, 10.25, 4.0],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [8.75, 2.5, 10.25, 4.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Brace",
+      "from": [11, 3, 7],
+      "to": [13, 14, 9],
+      "faces": {
+        "north": {
+          "uv": [11.5, 2.5, 12.0, 5.25],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [11.5, 2.5, 12.0, 5.25],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [11.5, 2.5, 12.0, 5.25],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [11.5, 2.5, 12.0, 5.25],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [11.5, 2.5, 12.0, 3.0],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [11.5, 2.5, 12.0, 3.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Brace lug",
+      "from": [10.5, 3, 7.25],
+      "to": [11.5, 5, 8.75],
+      "faces": {
+        "north": {
+          "uv": [7.125, 2.5, 7.375, 3.0],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [7.0625, 2.5, 7.4375, 3.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [7.125, 2.5, 7.375, 3.0],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [7.0625, 2.5, 7.4375, 3.0],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [7.125, 2.5, 7.375, 2.875],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [7.125, 2.5, 7.375, 2.875],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Upper link lug",
+      "from": [4.5, -1, 7.25],
+      "to": [5.5, 3, 8.75],
+      "faces": {
+        "north": {
+          "uv": [12.625, 2.5, 12.875, 3.5],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [12.5625, 2.5, 12.9375, 3.5],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [12.625, 2.5, 12.875, 3.5],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [12.5625, 2.5, 12.9375, 3.5],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [12.625, 2.5, 12.875, 2.875],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [12.625, 2.5, 12.875, 2.875],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
 }

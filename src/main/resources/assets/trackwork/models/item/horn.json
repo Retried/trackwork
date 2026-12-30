@@ -1,27 +1,336 @@
 {
-  "loader": "forge:obj",
-  "model": "trackwork:models/item/horn.obj",
+  "credit": "Original model for the 1.19.2 fork (MIT)",
+  "parent": "block/block",
+  "texture_size": [32, 32],
   "textures": {
-  "0": "trackwork:block/horn",
-  "particle": "create:block/axis"
+    "t": "trackwork:block/horn",
+    "particle": "trackwork:block/horn"
   },
-  "flip_v": true,
   "display": {
-    "thirdperson_righthand": {
-        "translation": [0, 3, 1],
-        "scale": [0.55, 0.55, 0.55]
-    },
-    "thirdperson_lefthand": {
-        "translation": [0, 3, 1],
-        "scale": [0.55, 0.55, 0.55]
+    "gui": {
+      "rotation": [30, 225, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.95, 0.95, 0.95]
     },
     "ground": {
-        "translation": [0, 2, 0],
-        "scale": [0.5, 0.5, 0.5]
+      "translation": [0, 3, 0],
+      "scale": [0.45, 0.45, 0.45]
     },
-    "gui": {
-        "rotation": [30, 225, 0],
-        "translation": [0, 4, 0]
+    "fixed": {
+      "translation": [0, 4, 0],
+      "scale": [0.9, 0.9, 0.9]
+    },
+    "thirdperson_righthand": {
+      "rotation": [75, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 4, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 225, 0],
+      "translation": [0, 4, 0],
+      "scale": [0.6, 0.6, 0.6]
     }
-  }
+  },
+  "elements": [
+    {
+      "name": "Foot",
+      "from": [5, 0, 9.5],
+      "to": [11, 1, 15],
+      "faces": {
+        "north": {
+          "uv": [4.0, 5.0, 7.0, 5.5],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [4.125, 5.0, 6.875, 5.5],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [4.0, 5.0, 7.0, 5.5],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [4.125, 5.0, 6.875, 5.5],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [4.0, 5.0, 7.0, 7.75],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [4.0, 5.0, 7.0, 7.75],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Compressor",
+      "from": [5, 1, 11.5],
+      "to": [11, 6.5, 14.75],
+      "faces": {
+        "north": {
+          "uv": [0.0, 5.0, 3.0, 7.75],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [0.6875, 5.0, 2.3125, 7.75],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [0.0, 5.0, 3.0, 7.75],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [0.6875, 5.0, 2.3125, 7.75],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [0.0, 5.0, 3.0, 6.625],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [0.0, 5.0, 3.0, 6.625],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Cap",
+      "from": [7, 6.5, 12.25],
+      "to": [9, 7, 13.75],
+      "faces": {
+        "north": {
+          "uv": [8.0, 5.0, 9.0, 5.25],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [8.125, 5.0, 8.875, 5.25],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.0, 5.0, 9.0, 5.25],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [8.125, 5.0, 8.875, 5.25],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [8.0, 5.0, 9.0, 5.75],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [8.0, 5.0, 9.0, 5.75],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Tube",
+      "from": [5.5, 3.25, 5],
+      "to": [7.0, 4.75, 12],
+      "faces": {
+        "up": {
+          "uv": [0.0, 0.0, 1.0, 3.5],
+          "rotation": 0,
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [0.0, 0.0, 1.0, 3.5],
+          "rotation": 180,
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [0.0, 0.0, 1.0, 3.5],
+          "rotation": 90,
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [0.0, 0.0, 1.0, 3.5],
+          "rotation": 270,
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.0, 5.0, 9.0, 6.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Cone",
+      "from": [5.1, 2.85, 3],
+      "to": [7.4, 5.15, 5],
+      "faces": {
+        "up": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 0,
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 180,
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 90,
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 270,
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [8.5, 0.0, 10.5, 2.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.5, 0.0, 10.5, 2.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Bell",
+      "from": [4.6, 2.35, 1],
+      "to": [7.9, 5.65, 3],
+      "faces": {
+        "up": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 0,
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 180,
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 90,
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 270,
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [6.0, 0.0, 8.0, 2.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.5, 0.0, 10.5, 2.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Tube",
+      "from": [9.0, 3.25, 7],
+      "to": [10.5, 4.75, 12],
+      "faces": {
+        "up": {
+          "uv": [0.0, 0.0, 1.0, 2.5],
+          "rotation": 0,
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [0.0, 0.0, 1.0, 2.5],
+          "rotation": 180,
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [0.0, 0.0, 1.0, 2.5],
+          "rotation": 90,
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [0.0, 0.0, 1.0, 2.5],
+          "rotation": 270,
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.0, 5.0, 9.0, 6.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Cone",
+      "from": [8.6, 2.85, 5],
+      "to": [10.9, 5.15, 7],
+      "faces": {
+        "up": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 0,
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 180,
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 90,
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [1.5, 0.0, 3.0, 1.0],
+          "rotation": 270,
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [8.5, 0.0, 10.5, 2.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.5, 0.0, 10.5, 2.0],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "name": "Bell",
+      "from": [8.1, 2.35, 3],
+      "to": [11.4, 5.65, 5],
+      "faces": {
+        "up": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 0,
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 180,
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 90,
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [3.5, 0.0, 5.5, 1.0],
+          "rotation": 270,
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [6.0, 0.0, 8.0, 2.0],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [8.5, 0.0, 10.5, 2.0],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
 }

@@ -1,1 +1,56 @@
-The following files in this directory and ALL recursive subdirectories are under ARR LICENSE.
+The following files are provided by Kipti under CC-BY 4.0 LICENSE:
+    models/block/med_simple_wheel.json
+    models/block/simple_wheel.json
+    models/block/simple_wheel_concept.json
+    models/block/track_level_controller.json
+    textures/block/med_tyre.png
+    textures/block/rib.png
+    textures/block/spring.png
+    textures/block/suspension_controller.png
+    textures/block/track_controller.aseprite
+    textures/block/tyre.aseprite
+    textures/item/kit/power_wrench.png
+    textures/item/kit/stiff_tool.png
+    textures/item/kit/stiff_tool.png
+    textures/item/power_wrench_clean.png
+    textures/item/track_kit.png
+I (endalion) have made changes to some of these models for aesthetic and functional purposes.
+
+All other files in this directory and ALL recursive subdirectories are under MIT LICENSE.
+
+---------------------------------------------------------------------------
+Notes for the 1.19.2 fork (https://github.com/Retried/trackwork, branch 1.19.2)
+
+The assets come from commit c199e5156bf7d6b2b29f4538465f2ee3ca6f5611 of
+https://github.com/Endalion/trackwork (2025-12-05), the last one before the
+assets were relicensed as "All Rights Reserved". Nothing in this directory is
+taken from a later commit. The text above is the license note of that commit.
+
+Authors: endalion (MIT, see LICENSE-MIT) and Kipti, https://github.com/ShitFlinger
+(CC BY 4.0, see LICENSE-CC-BY.txt or https://creativecommons.org/licenses/by/4.0/).
+
+Changes to Kipti's files in this fork:
+    models/block/med_simple_wheel.json, models/block/simple_wheel.json:
+        the break particle uses the tyre texture instead of a missing one
+
+Changes to MIT files in this fork:
+    models/block/small_simple_wheel.json, models/block/large_cogs.json,
+    models/block/large_wheels.json (references to missing textures), sounds.json,
+    lang/en_us.json, lang/pl_pl.json
+    models/item/phys_track.json, large_phys_track.json, suspension_track.json,
+    large_suspension_track.json: use the block model, so the icon matches the block
+
+New files made for this fork, under the MIT license in LICENSE-MIT:
+    blockstates/horn.json, blockstates/oleo_wheel.json,
+    blockstates/med_phys_track.json, blockstates/large_phys_track.json (copies of phys_track.json)
+    models/block/horn.json, models/block/partial/horn_pipe.json, models/item/horn.json
+    models/block/oleo_wheel_block.json, models/block/oleo_wheel_single.json,
+    models/block/oleo_wheel_twin.json, models/block/partial/oleo_strut_lower.json,
+    models/block/partial/oleo_strut_upper.json, models/item/oleo_wheel.json
+    textures/block/horn.png, textures/block/oleo.png
+    sounds/horn_loop.ogg (synthesized), ponder/oleo.nbt
+
+Some textures (belt, belt_scroll, chute, cogwheel, cogwheel_axis, girder, wrench)
+are copies of, or derived from, textures of the Create mod as released under the
+MIT license in Create 0.5.1 for Minecraft 1.19.2, Copyright (c) 2019 simibubi.
+The permission notice in LICENSE-MIT applies to them with that copyright line.
